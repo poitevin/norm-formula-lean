@@ -1,5 +1,4 @@
-import NormFormula.ModelTheory.AdditionalPaperClaims
-import NormFormula.ModelTheory.L2Isomorphisms
+import NormFormula
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -77,6 +76,10 @@ open Lean Elab Command
 
 run_cmd do
   let env ← getEnv
+  for mod in env.header.moduleNames do
+    if (`NormFormulaMiscellanea).isPrefixOf mod then
+      throwError "Paper verification imports optional module {mod}"
+  logInfo "Paper import contains no miscellanea modules."
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let roots := #[
     ``NormFormula.PaperClaims.x_stable_and_fullBanachBallTheoryIP,

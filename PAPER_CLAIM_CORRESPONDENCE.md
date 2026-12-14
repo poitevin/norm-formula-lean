@@ -11,8 +11,9 @@ additional mathematical hypothesis. The general logical lemmas below are
 specialized to the implemented languages; they do not formalize arbitrary
 continuous signatures. Coordinate reindexing, normalized truth values, and
 the precise language scopes are described below.
-A build alone does not establish correspondence: the verification script
-also audits axioms and transitive proof dependencies.
+All 60 audited statements are available with `import NormFormula`.
+The verification script checks their axioms, the principal proof dependencies
+and the separation from the [optional library](README.md#optional-miscellanea).
 
 ## Principal results
 
@@ -73,7 +74,8 @@ For general `ℓ₂`-sum stability, compactness of each finite-dimensional coord
 ball supplies a coordinatewise convergent subsequence. A further subsequence
 makes the norm defect converge. The general asymptotic Pythagoras theorem then
 computes both iterated limits. This discharges the compactness needed for the
-printed proof directly; the older weak-compactness interface remains available.
+printed proof directly. The [alternative proof using weak sequential
+compactness](NormFormulaMiscellanea/Analytic/CompactnessBoundary.lean) is optional.
 
 ## Section 4.2 elementary proof
 
@@ -92,7 +94,9 @@ set has at most `2n(m+1)^2` members, giving at most
 both the copy and the numerical index. The existential multiplicative constant
 need not equal a particular numerical choice in the article.
 
-The old degree-`2k` hyperplane estimates remain supplementary. The proof audit
+`realizableRowThresholdTraces` filters finite sets of rows by the existence
+of an amplitude vector realizing them. The [degree-`2k` arrangement proof](NormFormulaMiscellanea/Combinatorics/SparseParameterRepresentation.lean)
+uses this same definition in the optional library. The proof audit
 rejects their use and the former strict truncation argument in the elementary
 count, fat-shattering, and both renorming results. It checks that the
 sparse-trace theorem uses the finite maximum, earlier-zero test, protected
@@ -121,8 +125,9 @@ rows and finite-pattern parameters, so no separability hypothesis remains.
 the predicates with the general continuous-connective theorem, and transfers
 the reconstruction identity. Finite-box compactness gives norm-pattern bounds
 and the complete standard Banach-ball-theory conclusion. The public `Y` proof
-uses this route. The dependency audit rejects its former quantitative Hilbert
-finite-pattern estimate and Euclidean finite-cover closure proof.
+uses this route. The [quantitative alternative](NormFormulaMiscellanea/ModelTheory/YNormLocalNIP.lean)
+uses the Hilbert finite-pattern estimate and Euclidean finite-cover closure.
+The dependency audit excludes these two results from the paper proof.
 
 The Hilbert realization uses an elementary diagram and a Hilbert ultrapower
 rather than copying the paper's vector-operation reconstruction literally.
@@ -150,8 +155,10 @@ ordered-pair seminorm `q` on natural-number coordinates.
 `XSpace` includes the empty block at zero. `xSpaceEquivPositive` moves each
 empty-subset coordinate to the next block and fixes the other coordinates;
 the block seminorms ignore those empty-subset coordinates. Public main and
-positive direct-sum statements use the paper's presentation. The old internal
-endpoints remain available under their existing names.
+positive direct-sum statements use the paper's presentation. The individual
+zero-based conclusions used by the paper remain here. The separate assembly
+`main_theorem_zeroBased` and the normalized-language formulations are in
+[the optional library](NormFormulaMiscellanea/ModelTheory/PaperClaims.lean).
 
 `Y` uses zero-based coordinates, identified with the paper's indices by
 `j ↦ j+1`. The direct membership space uses two copies of `ℓ₂`, with the second
@@ -166,8 +173,10 @@ The condition `U ≤ atTop` expresses nonprincipality on `ℕ`.
 The `W` construction retains the diagonal copy of `X`, applies the proved
 countable-language Tarski–Vaught construction, and reconstructs the complete
 Banach carrier. The elementary embedding, norm IP witness, and geometry all
-refer to that same carrier. The older radius-`4` lemmas remain compatibility
-results; the public theorem uses the sharp radius-`2` landing result.
+refer to that same carrier. The construction uses a radius-`4`
+witness internally and the public theorem uses the sharp radius-`2` landing
+result. [Separate intermediate existence statements](NormFormulaMiscellanea/ContinuousLogic/XHilbertBallNormAddIP.lean)
+are available with the optional import.
 
 ## Validation and scope
 
@@ -178,7 +187,7 @@ audits every listed endpoint against `propext`, `Classical.choice`, and
 includes all new general results, examples, positive-index endpoints, sharp
 witness transfer, and literal `ℓ₂` isomorphisms.
 
-Validation against arXiv v2 passed on 2026-11-21. The full build completed
+Before the library split, validation against arXiv v2 passed on 2026-11-21. The full build completed
 2648 jobs, the kernel axiom audit passed for all 60 listed endpoints, and
 the elementary and whole-paper proof dependency audits passed. These checks
 cover the first-coordinate identity, the Table 1 geometry, and the elementary
@@ -187,7 +196,7 @@ unfinished proof declarations or custom axioms.
 
 The scope treats the discussion of superreflexivity, superstability,
 nondistortion, and stability of entire Hilbert theories as cited background.
-The former `ModelTheory.XHilbertianIPModel` presentation remains a labelled
-legacy interface, not evidence for the public claims. Different standard
+The [conditional Hilbertian presentation](NormFormulaMiscellanea/ModelTheory/XHilbertianIPModel.lean)
+belongs to the optional library. Different standard
 background proofs, such as the direct Hilbert sign-sum argument excluding
 `c₀`, remain permissible implementation choices and require no article edits.

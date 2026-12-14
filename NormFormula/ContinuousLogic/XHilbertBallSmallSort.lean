@@ -1,5 +1,6 @@
 import Mathlib.Topology.MetricSpace.Antilipschitz
 import NormFormula.ContinuousLogic.XHilbertBallNormAddIP
+import NormFormula.Analytic.MidpointUniformConvex
 
 /-!
 # Recovering the small ball sorts in an abstract X-theory model

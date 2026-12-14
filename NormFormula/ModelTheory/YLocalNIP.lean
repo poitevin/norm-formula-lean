@@ -1,6 +1,5 @@
 import NormFormula.Analytic.YPredicates
 import NormFormula.Combinatorics.QIPPattern
-import NormFormula.ModelTheory.HilbertLocalNIP
 import NormFormula.ModelTheory.LocalNIP
 
 /-!
@@ -32,21 +31,6 @@ theorem qSeminormTranslate_isBoundedLocalNIP :
     qTranslationValue] using hip
 
 namespace Y
-
-/-- Translation followed by the named Hilbert norm predicate on `Y`. -/
-noncomputable def hilbertNormPredicateTranslate (x y : Y) : ℝ :=
-  hilbertNormPredicate (x + y)
-
-/-- The named Hilbert norm predicate has bounded local NIP on `Y`. -/
-theorem hilbertNormPredicateTranslate_isBoundedLocalNIP :
-    NormFormula.IsBoundedLocalNIP hilbertNormPredicateTranslate := by
-  have hpullback :=
-    (NormFormula.hilbertNormTranslate_isBoundedLocalNIP
-      (E := HilbertSpace)).comap
-        (fun x : Y ↦ x.toHilbert) (fun y : Y ↦ y.toHilbert)
-        hilbert_norm_le_norm hilbert_norm_le_norm
-  simpa [hilbertNormPredicateTranslate, hilbertNormPredicate,
-    NormFormula.hilbertNormTranslate] using hpullback
 
 /-- Translation followed by the named `q` predicate on the actual `Y` sort. -/
 noncomputable def qPredicateTranslate (x y : Y) : ℝ := qPredicate (x + y)

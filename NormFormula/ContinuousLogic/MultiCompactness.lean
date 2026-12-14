@@ -1,5 +1,4 @@
 import NormFormula.ContinuousLogic.MultiLos
-import NormFormula.ContinuousLogic.Compactness
 import NormFormula.ContinuousLogic.FinitePatternTransfer
 
 /-!

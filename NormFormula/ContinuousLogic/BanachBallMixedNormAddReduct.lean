@@ -3,11 +3,10 @@ import NormFormula.ContinuousLogic.BanachBallNormAddReduct
 /-!
 # Mixed-radius norm reducts of predicate-free Banach ball structures
 
-This file generalizes the fixed-radius reduct adapter to independently chosen
-row and parameter radii.  Its syntax translation keeps an arbitrary typed
-context together with explicit placements of row and parameter variables and
-proofs of their respective radii.  This permits row and parameter quantifiers
-to be interleaved without identifying the two sorts.
+The row and parameter radii vary independently. The syntax translation
+keeps a typed context, placements of row and parameter variables, and proofs
+of their respective radii. Row and parameter quantifiers can therefore be
+interleaved while keeping their sorts distinct.
 -/
 
 namespace NormFormula.ContinuousLogic

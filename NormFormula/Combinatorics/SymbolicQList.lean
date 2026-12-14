@@ -515,4 +515,39 @@ theorem qSeminorm_eq_max_symbolicAffineQValues {ℓ : ℕ}
         apply Finset.le_max'
         rwa [← hvalues]
 
+/-- The threshold comparison with `q` is equivalent to an existential
+absolute-value threshold over the symbolic affine list. -/
+theorem qSeminorm_ge_iff_exists_symbolicAffineQForm {ℓ : ℕ}
+    (rowU rowV u v : RealL2) (A₀ B₀ : Finset ℕ)
+    (copy : Fin ℓ → CoordinateCopy) (index : Fin ℓ → ℕ)
+    (t : Fin ℓ → ℝ) (c : ℝ)
+    (hrowU : ∀ n, n ∉ A₀ → rowU n = 0)
+    (hrowV : ∀ n, n ∉ B₀ → rowV n = 0)
+    (hu : ∀ n, u n =
+      (labelledCoordinateForm (fun i ↦ rowU i) copy index .first n).eval t)
+    (hv : ∀ n, v n =
+      (labelledCoordinateForm (fun i ↦ rowV i) copy index .second n).eval t) :
+    c ≤ qSeminorm (WithLp.toLp 2 (u, v)) ↔
+      ∃ f ∈ symbolicAffineQForms (fun i ↦ rowU i) (fun i ↦ rowV i)
+        A₀ B₀ copy index, c ≤ |f.eval t| := by
+  rw [qSeminorm_eq_max_symbolicAffineQValues rowU rowV u v A₀ B₀
+    copy index t hrowU hrowV hu hv]
+  let forms := symbolicAffineQForms (fun i ↦ rowU i) (fun i ↦ rowV i)
+    A₀ B₀ copy index
+  let values := symbolicAffineQValues (fun i ↦ rowU i) (fun i ↦ rowV i)
+    A₀ B₀ copy index t
+  let hvalues := symbolicAffineQValues_nonempty (fun i ↦ rowU i) (fun i ↦ rowV i)
+    A₀ B₀ copy index t
+  constructor
+  · intro hc
+    have hmaxmem := Finset.max'_mem values hvalues
+    dsimp [values, symbolicAffineQValues] at hmaxmem
+    rcases Finset.mem_image.mp hmaxmem with ⟨f, hf, hfeval⟩
+    refine ⟨f, hf, ?_⟩
+    exact hc.trans_eq hfeval.symm
+  · rintro ⟨f, hf, hcf⟩
+    exact hcf.trans (Finset.le_max' values _ (by
+      dsimp [values, symbolicAffineQValues]
+      exact Finset.mem_image_of_mem _ hf))
+
 end NormFormula.HalfGraph

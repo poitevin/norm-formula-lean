@@ -1,6 +1,8 @@
 import NormFormula.Analytic.Separability
 import NormFormula.ContinuousLogic.NormAddLocalType
-import NormFormula.ModelTheory.XNormSequential
+import NormFormula.ModelTheory.XStability
+import NormFormula.Examples.XIPPattern
+import NormFormula.Analytic.XWeakCompactness
 
 /-!
 # Local-type NIP for the bounded norm formula on `X`

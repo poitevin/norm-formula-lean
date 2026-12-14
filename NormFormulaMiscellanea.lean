@@ -1,0 +1,17 @@
+import NormFormula
+import NormFormulaMiscellanea.Combinatorics.QFatShattering
+import NormFormulaMiscellanea.Combinatorics.SparseParameterRepresentation
+import NormFormulaMiscellanea.ContinuousLogic.BanachBallNormAddReduct
+import NormFormulaMiscellanea.ContinuousLogic.XHilbertBallNormAddIP
+import NormFormulaMiscellanea.ContinuousLogic.XHilbertSentences
+import NormFormulaMiscellanea.ContinuousLogic.XSeparableNormAddIP
+import NormFormulaMiscellanea.ModelTheory.PaperClaims
+import NormFormulaMiscellanea.ModelTheory.XHilbertianIPModel
+import NormFormulaMiscellanea.ModelTheory.XNormSequential
+
+/-!
+# Additional results and alternative proofs for the norm formula
+
+This optional import extends the paper verification. The declarations retain
+their original names in the `NormFormula` namespace.
+-/
